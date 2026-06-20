@@ -1,0 +1,40 @@
+# Tasks
+
+- [x] Task 1: 搭建量化交易项目结构
+  - [x] 创建 `quant/` 模块目录，包含 `data/`、`strategy/`、`backtest/` 子包
+  - [x] 创建 `requirements.txt`，添加 akshare、pandas、numpy、matplotlib 依赖
+  - [x] 创建 `quant/__init__.py` 及各子包 `__init__.py`
+
+- [x] Task 2: 实现数据获取模块 (`quant/data/`)
+  - [x] 实现 `fetcher.py`：通过 akshare 获取 A 股日线数据（`stock_zh_a_hist`）
+  - [x] 实现 `fetcher.py`：获取 ETF 日线数据（`fund_etf_hist_em`）
+  - [x] 实现 `cache.py`：本地 CSV 缓存机制，按股票代码+日期范围命名缓存文件
+  - [x] 实现 `data_loader.py`：统一数据加载接口，自动处理缓存
+
+- [x] Task 3: 实现策略基类与双均线策略 (`quant/strategy/`)
+  - [x] 实现 `base.py`：策略基类，定义 `generate_signals(df) -> DataFrame` 抽象接口
+  - [x] 实现 `ma_cross.py`：双均线策略，支持可配置的短期/长期均线参数
+  - [x] 编写 `main.py` 入口脚本，调用双均线策略对指定股票生成信号并打印
+
+- [x] Task 4: 实现 ETF 趋势轮动策略 (`quant/strategy/`)
+  - [x] 实现 `etf_rotation.py`：ETF 轮动策略
+  - [x] 支持动量计算（N 日收益率排名）
+  - [x] 支持候选 ETF 池配置（如沪深300ETF、创业板ETF、科创50ETF 等）
+  - [x] 在 `main.py` 中添加 ETF 轮动策略的调用入口
+
+- [x] Task 5: 实现回测引擎 (`quant/backtest/`)
+  - [x] 实现 `engine.py`：回测引擎核心逻辑
+  - [x] 支持初始资金配置（默认 15000 元）
+  - [x] 支持手续费模拟（佣金万2.5、印花税千1、过户费万0.1）
+  - [x] 实现 `metrics.py`：计算累计收益率、年化收益率、最大回撤、夏普比率、胜率
+  - [x] 实现 `report.py`：回测报告生成，输出交易明细表和核心指标
+
+- [x] Task 6: 完善主入口与使用示例
+  - [x] 完善 `main.py`，支持命令行参数选择策略和股票代码
+  - [x] 为每种策略添加回测示例，输出回测报告
+
+# Task Dependencies
+- Task 2 依赖 Task 1
+- Task 3、Task 4 依赖 Task 2（可并行开发）
+- Task 5 依赖 Task 3（需要至少一个策略用于回测验证）
+- Task 6 依赖 Task 3、Task 4、Task 5
